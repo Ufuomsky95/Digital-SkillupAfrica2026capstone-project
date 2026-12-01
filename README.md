@@ -148,3 +148,18 @@ src/domain/     plain rules: no I/O, no HTTP
 scripts/        things you run by hand
 docs/           milestones and user stories
 ```
+
+## Personal Capstone Submission
+
+**Developer:** Ufuomsky95
+
+**GitHub Repository:** 
+https://github.com/Ufuomsky95/Digital-SkillupAfrica2026capstone-project
+
+This repository contains my implementation of the Digital Skillup Africa 2026 Event Ticketing and Booking Capstone Project.
+
+The project will be developed across nine builds, covering the domain core, event management, REST API, database integration, frontend, authentication, refunds, waitlists, QR check-in, testing and security.
+
+### Development Approach
+
+The project is developed incrementally using Git branches, commits and Pull Requests. Each build is tested before it is merged into the main branch.
