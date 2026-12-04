@@ -1,4 +1,3 @@
-
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
@@ -29,12 +28,26 @@ function sendJson(response, statusCode, data) {
 async function readJson(request) {
   let body = '';
 
-  for await (const chunk of request) {
-    body += chunk;
+  try {
+    for await (const chunk of request) {
+      body += chunk;
 
-    if (body.length > 1_000_000) {
-      throw new DomainError('PAYLOAD_TOO_LARGE', 'Request body is too large');
+      if (body.length > 1_000_000) {
+        throw new DomainError(
+          'PAYLOAD_TOO_LARGE',
+          'Request body is too large'
+        );
+      }
     }
+  } catch (error) {
+    if (error instanceof DomainError) {
+      throw error;
+    }
+
+    throw new DomainError(
+      'BAD_REQUEST',
+      'Could not read request body'
+    );
   }
 
   if (!body.trim()) return {};
@@ -42,7 +55,10 @@ async function readJson(request) {
   try {
     return JSON.parse(body);
   } catch {
-    throw new DomainError('BAD_JSON', 'Request body must contain valid JSON');
+    throw new DomainError(
+      'BAD_JSON',
+      'Request body must contain valid JSON'
+    );
   }
 }
 
@@ -122,7 +138,7 @@ export function createApp({
         });
 
         if (!response.writableEnded) {
-          sendJson(response, 200, result ?? {});
+          sendJson(response, response.statusCode || 200, result ?? {});
         }
 
         return;
@@ -158,17 +174,30 @@ export function createApp({
 
       const knownError = error instanceof DomainError;
 
+      const STATUS_CODES = {
+        BAD_JSON: 400,
+        BAD_REQUEST: 400,
+        VALIDATION: 400,
+        INVALID_STATE: 400,
+        INVALID_TRANSITION: 400,
+        PAYMENT_DECLINED: 402,
+        UNAUTHENTICATED: 401,
+        FORBIDDEN: 403,
+        NOT_FOUND: 404,
+        SOLD_OUT: 409,
+        PAYLOAD_TOO_LARGE: 413,
+      };
+
       const statusCode = knownError
-        ? error.code === 'BAD_JSON' ? 400
-          : error.code === 'PAYLOAD_TOO_LARGE' ? 413
-            : error.code === 'NOT_FOUND' ? 404
-              : 400
+        ? STATUS_CODES[error.code] ?? 400
         : 500;
 
       sendJson(response, statusCode, {
         error: {
           code: knownError ? error.code : 'INTERNAL_ERROR',
-          message: knownError ? error.message : 'An unexpected error occurred',
+          message: knownError
+            ? error.message
+            : 'An unexpected error occurred',
         },
       });
     }

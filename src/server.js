@@ -1,10 +1,16 @@
-
 import { config } from './config.js';
-import { Router } from './http/router.js';
 import { createApp } from './http/app.js';
+import { MemoryRepository } from './repositories/memory.js';
+import { createEventService } from './services/eventService.js';
+import { createBookingService } from './services/bookingService.js';
+import { createApiRouter } from './routes/apiRoutes.js';
 
-const router = new Router();
+const repository = new MemoryRepository();
 
+const eventService = createEventService(repository);
+const bookingService = createBookingService(repository);
+
+const router = createApiRouter(eventService, bookingService);
 const app = createApp({ router });
 
 app.listen(config.port, () => {
