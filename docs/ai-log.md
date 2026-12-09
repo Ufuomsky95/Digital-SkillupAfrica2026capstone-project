@@ -42,3 +42,25 @@ This document records significant AI assistance used during the development of t
 - **What I asked:** Review the application and resolve the remaining HTTP test failures.
 - **What came back:** A corrected app.js implementation.
 - **What was wrong:** The corrected implementation passed all 48 automated tests.
+## Build 5
+
+### Prompt 1: SQLite database implementation
+- **What I asked:** Help replace the in-memory repository with SQLite persistence using Node.js `node:sqlite`.
+- **What came back:** Database schema, database connection, SQLite repository, seed script and updates to the server to use persistent storage.
+- **What was wrong:** The initial implementation needed verification for database structure, foreign keys, seed consistency and data persistence after restarting the server.
+
+### Prompt 2: Overselling demonstration
+- **What I asked:** Help reproduce the overselling problem by allowing 50 attendees to attempt to book the final available ticket simultaneously.
+- **What came back:** An overselling demonstration script and an automated test for concurrent booking attempts.
+- **What was wrong:** The initial booking logic used a check-then-save approach. Multiple requests could pass the availability check before the database update, resulting in 50 successful booking responses despite only one available ticket.
+
+### Prompt 3: Atomic booking reservation
+- **What I asked:** Help fix overselling at the database level rather than relying on JavaScript checks.
+- **What came back:** An atomic SQL update that increases the number of tickets sold only when sufficient capacity remains, together with a database transaction that saves the booking.
+- **What was wrong:** The implementation needed automated testing to confirm that only one attendee could reserve the final ticket and that unsuccessful attempts returned SOLD_OUT.
+
+### Prompt 4: Final Build 5 verification
+- **What I asked:** Help verify the SQLite implementation, concurrent booking protection and database persistence.
+- **What came back:** Database verification, seed verification, an overselling demonstration and an automated concurrency test.
+- **What was wrong:** The implementation required final checks after restarting the server and confirmation that the SQLite database was excluded from Git.
+- **Verification result:** All 49 automated tests passed. The 50-attendee demonstration produced exactly 1 successful booking and 49 SOLD_OUT responses. The database records remained available after restarting the server.

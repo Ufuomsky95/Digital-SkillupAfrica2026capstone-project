@@ -9,8 +9,11 @@ const MAX_TICKETS_PER_BOOKING = 10;
 export function createBookingService(repository, paymentGateway = charge) {
   return {
     async createBooking({ tierId, quantity, userId }) {
-      if (!Number.isInteger(quantity) || quantity < 1 ||
-          quantity > MAX_TICKETS_PER_BOOKING) {
+      if (
+        !Number.isInteger(quantity) ||
+        quantity < 1 ||
+        quantity > MAX_TICKETS_PER_BOOKING
+      ) {
         throw new DomainError(
           'VALIDATION',
           `quantity must be between 1 and ${MAX_TICKETS_PER_BOOKING}`
@@ -30,21 +33,14 @@ export function createBookingService(repository, paymentGateway = charge) {
       const event = await repository.findEvent(tier.eventId);
 
       if (!event || event.status !== 'published') {
-        throw new DomainError('INVALID_STATE', 'This event is not available');
+        throw new DomainError(
+          'INVALID_STATE',
+          'This event is not available'
+        );
       }
-
-      const seatsLeft = tier.capacity - tier.sold;
-
-      if (seatsLeft < quantity) {
-        throw new DomainError('SOLD_OUT', `Only ${seatsLeft} ticket(s) left`, {
-          seatsLeft,
-        });
-      }
-
-      tier.sold += quantity;
-      await repository.saveTier(tier);
 
       let reference;
+
       do {
         reference = referenceCode();
       } while (await repository.findBookingByReference(reference));
@@ -60,7 +56,28 @@ export function createBookingService(repository, paymentGateway = charge) {
         createdAt: new Date().toISOString(),
       };
 
-      return repository.saveBooking(booking);
+      // Reserve tickets and save the booking in one database transaction.
+      const savedBooking = repository.createBookingWithReservation(
+        tierId,
+        quantity,
+        booking
+      );
+
+      if (!savedBooking) {
+        const latestTier = await repository.findTier(tierId);
+
+        const seatsLeft = latestTier
+          ? latestTier.capacity - latestTier.sold
+          : 0;
+
+        throw new DomainError(
+          'SOLD_OUT',
+          `Only ${seatsLeft} ticket(s) left`,
+          { seatsLeft }
+        );
+      }
+
+      return savedBooking;
     },
 
     async payBooking(reference, userId, { decline = false } = {}) {
@@ -71,11 +88,12 @@ export function createBookingService(repository, paymentGateway = charge) {
       }
 
       if (booking.userId !== userId) {
-        throw new DomainError('FORBIDDEN', 'This booking belongs to another user');
+        throw new DomainError(
+          'FORBIDDEN',
+          'This booking belongs to another user'
+        );
       }
 
-      // Check the state before calling the gateway, so a paid booking
-      // cannot be charged a second time.
       assertTransition(booking.status, 'paid');
 
       const payment = await paymentGateway({ decline });
@@ -98,17 +116,19 @@ export function createBookingService(repository, paymentGateway = charge) {
       }
 
       if (booking.userId !== userId) {
-        throw new DomainError('FORBIDDEN', 'This booking belongs to another user');
+        throw new DomainError(
+          'FORBIDDEN',
+          'This booking belongs to another user'
+        );
       }
 
       if (booking.status !== 'pending') {
-  throw new DomainError(
-    'INVALID_TRANSITION',
-    'Only pending bookings can be cancelled in Build 4'
-  );
-}
+        throw new DomainError(
+          'INVALID_TRANSITION',
+          'Only pending bookings can be cancelled in Build 4'
+        );
+      }
 
-      // Build 4 permits cancellation of pending, unpaid bookings only.
       assertTransition(booking.status, 'cancelled');
 
       const tier = await repository.findTier(booking.tierId);
@@ -121,6 +141,7 @@ export function createBookingService(repository, paymentGateway = charge) {
       booking.status = 'cancelled';
 
       await repository.saveTier(tier);
+
       return repository.saveBooking(booking);
     },
   };
