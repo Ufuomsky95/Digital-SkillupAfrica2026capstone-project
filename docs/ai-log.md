@@ -64,3 +64,26 @@ This document records significant AI assistance used during the development of t
 - **What came back:** Database verification, seed verification, an overselling demonstration and an automated concurrency test.
 - **What was wrong:** The implementation required final checks after restarting the server and confirmation that the SQLite database was excluded from Git.
 - **Verification result:** All 49 automated tests passed. The 50-attendee demonstration produced exactly 1 successful booking and 49 SOLD_OUT responses. The database records remained available after restarting the server.
+
+## Build 6
+
+### Prompt 1: Frontend implementation using mock data
+- **What I asked:** Help implement the Build 6 frontend using plain HTML, CSS and browser JavaScript modules, with mock data instead of connecting directly to the backend API.
+- **What came back:** A homepage for browsing, searching, filtering and sorting events; an event details page; reusable UI helper functions; mock event data; and a mock API for event listing, booking, payment and cancellation.
+- **What was wrong:** The frontend needed browser testing to verify that the pages loaded correctly and that the booking and payment interactions worked as expected.
+
+### Prompt 2: Ticket booking and checkout
+- **What I asked:** Help implement ticket selection, quantity validation, sold-out ticket handling, checkout countdown and mock card payments.
+- **What came back:** JavaScript logic for selecting tickets, calculating booking totals, creating bookings, displaying the countdown, processing mock payments and allowing payment retries after a declined payment.
+- **What was wrong:** The implementation required browser testing to verify the complete booking journey, including expired bookings, sold-out tiers and declined payments.
+
+### Prompt 3: Frontend visual styling
+- **What I asked:** Improve the appearance of the frontend with background photographs and gradient overlays.
+- **What came back:** Additional CSS styling for the hero section, event cards, navigation, ticket selection and checkout panels.
+- **What was wrong:** The initial visual review required further refinement, particularly around consistency and responsive presentation. The existing HTML and JavaScript functionality needed to remain unchanged.
+
+### Prompt 4: Build 6 verification
+- **What I asked:** Help verify the Build 6 frontend, inspect the AI log and run the existing automated test suite before proceeding to Build 7.
+- **What came back:** A verification checklist and review of the existing project test results.
+- **What was wrong:** The existing automated tests did not independently verify the browser frontend, so manual browser testing of search, filtering, ticket booking, countdown and payment remained necessary.
+- **Verification result:** All 49 existing automated tests passed. Browser-based functional verification is still pending.

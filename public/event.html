@@ -1,0 +1,137 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="View event details and book tickets.">
+  <title>Event Details | EventHub</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <script type="module" src="js/pages/event.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-content">
+      <a class="brand" href="index.html">EventHub</a>
+      <nav aria-label="Main navigation">
+        <a href="index.html">Discover Events</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container event-page">
+    <p class="back-link">
+      <a href="index.html">← Back to events</a>
+    </p>
+
+    <p id="event-error" class="error-message" role="alert" hidden></p>
+
+    <section id="event-details" class="event-details" hidden>
+      <p id="event-city" class="eyebrow"></p>
+      <h1 id="event-title"></h1>
+      <p id="event-description"></p>
+      <div class="event-information">
+        <p><strong>Date:</strong> <span id="event-date"></span></p>
+        <p><strong>Venue:</strong> <span id="event-venue"></span></p>
+      </div>
+    </section>
+
+    <section id="ticket-section" class="ticket-section" hidden>
+      <h2>Choose your tickets</h2>
+      <p>Select a ticket category and the number of tickets you want.</p>
+
+      <form id="booking-form">
+        <div class="form-group">
+          <label for="ticket-tier">Ticket category</label>
+          <select id="ticket-tier" required>
+            <option value="">Select a ticket category</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="ticket-quantity">Quantity</label>
+          <input
+            type="number"
+            id="ticket-quantity"
+            min="1"
+            max="10"
+            value="1"
+            required
+          >
+          <small id="quantity-help">You can book up to 10 tickets.</small>
+        </div>
+
+        <p id="ticket-price"></p>
+        <p id="booking-total" class="booking-total">Total: ₦0</p>
+
+        <button type="submit" id="checkout-button" class="button button-primary">
+          Continue to checkout
+        </button>
+      </form>
+
+      <p id="booking-error" class="error-message" role="alert" hidden></p>
+    </section>
+
+    <section id="checkout-section" class="checkout-section" hidden>
+      <h2>Checkout</h2>
+      <p>Your tickets are temporarily held while you complete payment.</p>
+
+      <div class="checkout-summary">
+        <p><strong>Booking reference:</strong> <span id="booking-reference"></span></p>
+        <p><strong>Ticket quantity:</strong> <span id="checkout-quantity"></span></p>
+        <p><strong>Amount to pay:</strong> <span id="checkout-total"></span></p>
+        <p class="countdown-text">
+          Time remaining: <strong id="countdown">10:00</strong>
+        </p>
+      </div>
+
+      <form id="payment-form">
+        <div class="form-group">
+          <label for="card-number">Mock card number</label>
+          <input
+            type="text"
+            id="card-number"
+            inputmode="numeric"
+            autocomplete="cc-number"
+            placeholder="Enter mock card number"
+            required
+          >
+          <small>Use the mock payment instructions shown below.</small>
+        </div>
+
+        <div class="form-group">
+          <label for="card-name">Name on card</label>
+          <input
+            type="text"
+            id="card-name"
+            autocomplete="cc-name"
+            placeholder="Enter cardholder name"
+            required
+          >
+        </div>
+
+        <button type="submit" id="pay-button" class="button button-primary">
+          Pay now
+        </button>
+      </form>
+
+      <p class="payment-hint">
+        For testing: use <strong>4000000000000002</strong> to simulate a declined
+        payment. Use another card number to simulate a successful payment.
+      </p>
+
+      <p id="payment-error" class="error-message" role="alert" hidden></p>
+      <p id="payment-success" class="success-message" role="status" hidden></p>
+
+      <button type="button" id="cancel-booking" class="button button-secondary">
+        Cancel booking
+      </button>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>EventHub &copy; 2026. All rights reserved.</p>
+    </div>
+  </footer>
+</body>
+</html>
