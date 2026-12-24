@@ -8,6 +8,10 @@ const MAX_TICKETS_PER_BOOKING = 10;
 
 export function createBookingService(repository, paymentGateway = charge) {
   return {
+        async listMyBookings(userId) {
+      return repository.listBookingsForUser(userId);
+    },
+
     async createBooking({ tierId, quantity, userId }) {
       if (
         !Number.isInteger(quantity) ||

@@ -1,11 +1,12 @@
-
 import { config } from './config.js';
 import { createApp } from './http/app.js';
 import { openDatabase } from './db/connection.js';
 import { SQLiteRepository } from './repositories/sqlite.js';
 import { createEventService } from './services/eventService.js';
 import { createBookingService } from './services/bookingService.js';
+import { createAuthService } from './services/authService.js';
 import { createApiRouter } from './routes/apiRoutes.js';
+import { registerAuthRoutes } from './routes/auth.js';
 
 // Open the persistent SQLite database
 const db = openDatabase();
@@ -16,9 +17,19 @@ const repository = new SQLiteRepository(db);
 // Initialize application services
 const eventService = createEventService(repository);
 const bookingService = createBookingService(repository);
+const authService = createAuthService(repository, {
+  tokenSecret: config.tokenSecret,
+});
 
-// Initialize API routes and HTTP application
-const router = createApiRouter(eventService, bookingService);
+// Initialize API routes
+const router = createApiRouter(
+  eventService,
+  bookingService,
+  config.tokenSecret
+);
+registerAuthRoutes(router, authService, config.tokenSecret);
+
+// Initialize HTTP application
 const app = createApp({ router });
 
 // Start the server

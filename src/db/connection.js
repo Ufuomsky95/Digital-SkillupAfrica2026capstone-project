@@ -1,4 +1,4 @@
-﻿import { DatabaseSync } from 'node:sqlite';
+import { DatabaseSync } from 'node:sqlite';
 import { readFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -12,6 +12,31 @@ const databasePath = resolve(
 
 const schemaPath = resolve(currentDirectory, 'schema.sql');
 
+export function migrateDatabase(db) {
+  const columns = db.prepare(`
+    PRAGMA table_info(users)
+  `).all();
+
+  const existingColumns = new Set(
+    columns.map((column) => column.name)
+  );
+
+  if (!existingColumns.has('password_hash')) {
+    db.exec(`
+      ALTER TABLE users
+      ADD COLUMN password_hash TEXT
+    `);
+  }
+
+  if (!existingColumns.has('role')) {
+    db.exec(`
+      ALTER TABLE users
+      ADD COLUMN role TEXT NOT NULL DEFAULT 'attendee'
+      CHECK (role IN ('attendee', 'organizer', 'staff'))
+    `);
+  }
+}
+
 export function openDatabase(path = databasePath) {
   const db = new DatabaseSync(path);
 
@@ -20,6 +45,8 @@ export function openDatabase(path = databasePath) {
 
   const schema = readFileSync(schemaPath, 'utf8');
   db.exec(schema);
+
+  migrateDatabase(db);
 
   return db;
 }

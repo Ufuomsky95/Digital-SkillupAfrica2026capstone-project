@@ -80,15 +80,16 @@ src/ and public/ before you write anything.
    secret comes from an environment variable.
 
 3. src/services/authService.js and src/routes/auth.js: POST /api/auth/signup
-   (email, password of at least 8 characters, role of attendee, organizer or
-   staff), POST /api/auth/login and GET /api/auth/me. The wrong password and an
+   (email, password of at least 8 characters, role of attendee or organizer).
+   Staff accounts are provisioned administratively. Also implement
+   POST /api/auth/login and GET /api/auth/me. The wrong password and an
    unknown email give the same INVALID_CREDENTIALS error. A repeated email
    gives EMAIL_TAKEN.
 
 4. src/http/guards.js: requireUser and requireRole. Replace the x-user-id
    header everywhere with the bearer token. Ownership checks:
    - an attendee can only read or cancel their own bookings (another person's
-     booking gives NOT_FOUND)
+     booking gives FORBIDDEN)
    - an organizer can only change their own events (otherwise FORBIDDEN)
 
 5. Frontend: replace the mock api.js with one that uses fetch and sends

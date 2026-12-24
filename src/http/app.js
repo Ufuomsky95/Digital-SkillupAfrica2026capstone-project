@@ -185,6 +185,8 @@ export function createApp({
         FORBIDDEN: 403,
         NOT_FOUND: 404,
         SOLD_OUT: 409,
+        INVALID_CREDENTIALS: 401,
+        EMAIL_TAKEN: 409,
         PAYLOAD_TOO_LARGE: 413,
       };
 

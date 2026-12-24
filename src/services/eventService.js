@@ -89,6 +89,55 @@ export function createEventService(repository) {
       return repository.saveEvent(event);
     },
 
+        async unpublishEvent(eventId, organizerId) {
+      const event = await repository.findEvent(eventId);
+
+      if (!event) {
+        throw new DomainError('NOT_FOUND', 'Event not found');
+      }
+
+      if (event.organizerId !== organizerId) {
+        throw new DomainError('FORBIDDEN', 'You do not own this event');
+      }
+
+      event.status = 'draft';
+      return repository.saveEvent(event);
+    },
+
+    async listOrganizerEvents(organizerId) {
+      const events = await repository.listEvents();
+
+      const organizerEvents = events.filter(
+        (event) => event.organizerId === organizerId
+      );
+
+      return Promise.all(
+        organizerEvents.map(async (event) => {
+          const tiers = await repository.listTiersForEvent(event.id);
+
+          return {
+            event,
+            tiers,
+            summary: summarizeEvent(event, tiers),
+          };
+        })
+      );
+    },
+
+    async getPublishedEvent(eventId) {
+  const event = await repository.findEvent(eventId);
+
+  if (!event || event.status !== 'published') {
+    throw new DomainError('NOT_FOUND', 'Event not found');
+  }
+
+  const tiers = await repository.listTiersForEvent(eventId);
+
+  return {
+    event,
+    tiers,
+  };
+},
     async listEvents(criteria = {}, sortBy = 'date') {
       const events = await repository.listEvents();
 

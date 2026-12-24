@@ -697,3 +697,275 @@ button[type="submit"]:hover {
     padding: 18px;
   }
 }
+
+/* Authentication pages */
+
+.auth-page {
+  padding-top: 55px;
+  padding-bottom: 65px;
+}
+
+.auth-card {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 35px;
+  background: #ffffff;
+  border: 1px solid #e7e3f3;
+  border-radius: 18px;
+  box-shadow: 0 12px 35px rgba(30, 20, 70, 0.08);
+}
+
+.auth-card > h1 {
+  margin-bottom: 8px;
+}
+
+.auth-card > p {
+  color: var(--eh-muted);
+}
+
+.auth-forms {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 30px;
+  margin-top: 30px;
+}
+
+.auth-forms > section {
+  padding: 22px;
+  border: 1px solid #e8e5f5;
+  border-radius: 12px;
+}
+
+.auth-forms h2 {
+  margin-top: 0;
+  color: #292044;
+}
+
+.auth-forms form {
+  display: grid;
+  gap: 18px;
+}
+
+.auth-forms .button {
+  width: 100%;
+}
+
+.auth-note {
+  margin-top: 25px;
+  font-size: 0.9rem;
+}
+
+@media (max-width: 650px) {
+  .auth-card {
+    padding: 20px;
+  }
+
+  .auth-forms {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+}
+
+
+/* Attendee and organizer dashboard pages */
+.dashboard-page {
+  padding-top: 45px;
+  padding-bottom: 65px;
+}
+
+.dashboard-heading {
+  margin-bottom: 30px;
+}
+
+.dashboard-heading h1 {
+  margin: 8px 0;
+}
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 22px;
+}
+
+.dashboard-card {
+  padding: 25px;
+  background: #fff;
+  border: 1px solid #e7e3f3;
+  border-radius: 16px;
+  box-shadow: 0 8px 25px rgba(30, 20, 60, 0.06);
+}
+
+.dashboard-card h2 {
+  margin: 0 0 14px;
+}
+
+.booking-detail {
+  margin: 9px 0;
+  color: #555;
+}
+
+.booking-reference {
+  margin-top: 18px;
+  font-size: 0.85rem;
+  color: #777;
+  overflow-wrap: anywhere;
+}
+
+.booking-status {
+  display: inline-block;
+  margin-bottom: 12px;
+  padding: 6px 11px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.status-pending {
+  background: #fff3d6;
+  color: #8a5b00;
+}
+
+.status-paid {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.status-cancelled {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.booking-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.booking-actions button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.eyebrow {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: #6655bd;
+}
+
+@media (max-width: 650px) {
+  .dashboard-page {
+    padding-top: 30px;
+  }
+
+  .dashboard-card {
+    padding: 20px;
+  }
+}
+
+
+/* =========================================
+   EVENTHUB PROFESSIONAL NAVIGATION
+========================================= */
+
+.site-header .header-content {
+  min-height: 82px;
+  gap: 30px;
+}
+
+.site-header nav {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.site-header nav a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 9px 16px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  color: #e7e5f5;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.2s ease,
+              color 0.2s ease,
+              border-color 0.2s ease;
+}
+
+.site-header nav a:hover {
+  background: rgba(255, 255, 255, 0.09);
+  color: #ffffff;
+}
+
+.site-header nav a[aria-current="page"] {
+  background: rgba(124, 92, 255, 0.2);
+  border-color: rgba(167, 139, 250, 0.35);
+  color: #ffffff;
+}
+
+.site-header nav a.nav-login {
+  background: #7055ed;
+  border-color: #7055ed;
+  color: #ffffff;
+}
+
+.site-header nav a.nav-login:hover {
+  background: #5b42d6;
+  border-color: #5b42d6;
+}
+
+.site-header nav .nav-logout {
+  padding: 9px 17px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 9px;
+  background: transparent;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.site-header nav .nav-logout:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+/* Responsive navigation */
+@media (max-width: 760px) {
+  .site-header .header-content {
+    flex-direction: column;
+    justify-content: center;
+    padding: 16px 0;
+    gap: 12px;
+  }
+
+  .site-header nav {
+    justify-content: center;
+    gap: 6px;
+  }
+
+  .site-header nav a,
+  .site-header nav .nav-logout {
+    padding: 8px 11px;
+    font-size: 0.82rem;
+  }
+}
+
+@media (max-width: 380px) {
+  .site-header nav {
+    gap: 4px;
+  }
+
+  .site-header nav a,
+  .site-header nav .nav-logout {
+    padding: 7px 9px;
+    font-size: 0.76rem;
+  }
+}
