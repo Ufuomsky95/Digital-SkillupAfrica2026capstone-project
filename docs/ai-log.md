@@ -86,4 +86,32 @@ This document records significant AI assistance used during the development of t
 - **What I asked:** Help verify the Build 6 frontend, inspect the AI log and run the existing automated test suite before proceeding to Build 7.
 - **What came back:** A verification checklist and review of the existing project test results.
 - **What was wrong:** The existing automated tests did not independently verify the browser frontend, so manual browser testing of search, filtering, ticket booking, countdown and payment remained necessary.
-- **Verification result:** All 49 existing automated tests passed. Browser-based functional verification is still pending.
+- **Verification result:** All 49 existing automated tests passed. Browser-based functional testing was also completed successfully.
+
+## Build 7
+
+### Prompt 1: Authentication and authorization implementation
+- **What I asked:** Help implement user registration, login, password hashing, signed authentication tokens and role-based access control for attendees and organizers.
+- **What came back:** Authentication services, password and token utilities, authentication routes, authorization guards and updates to the API to protect private operations.
+- **What was wrong:** The implementation required testing to confirm that passwords were handled securely, invalid credentials were rejected, tokens were validated correctly and users could only perform actions permitted by their roles.
+
+### Prompt 2: Frontend authentication integration
+- **What I asked:** Help connect the Build 6 frontend to the authenticated backend API and implement login, registration, session management, My Tickets and Organizer Dashboard pages.
+- **What came back:** Frontend API integration, browser session handling, login and registration functionality, attendee booking management and organizer event management.
+- **What was wrong:** The frontend needed browser testing to confirm that authentication, role-based redirects, protected pages and API requests worked correctly.
+
+### Prompt 3: Organizer and attendee workflows
+- **What I asked:** Help implement and verify the complete browser journey for organizers to create and publish events and for attendees to discover events, book tickets and make mock payments.
+- **What came back:** Organizer event creation, ticket tier management, event publishing and unpublishing, attendee booking and payment interactions, and booking management.
+- **What was wrong:** The implementation required end-to-end testing to verify that organizers could only manage their own events and attendees could only access and manage their own bookings.
+
+### Prompt 4: Frontend navigation and styling
+- **What I asked:** Help implement consistent navigation across the frontend pages, showing links according to the user's authentication status and role.
+- **What came back:** A reusable navigation module, navigation links for visitors, attendees and organizers, logout functionality and responsive navigation styling.
+- **What was wrong:** The navigation needed browser testing to confirm that the correct links appeared for logged-out visitors, attendees and organizers.
+
+### Prompt 5: API documentation and final verification
+- **What I asked:** Help update the API examples to reflect Build 7 authentication, protected endpoints, role requirements, request formats and API error responses, and verify the implementation.
+- **What came back:** Updated Build 7 REST API documentation, verification guidance and review of the automated tests and browser workflows.
+- **What was wrong:** The previous API documentation described the earlier in-memory implementation and temporary user identification approach, so it needed to be replaced with documentation reflecting the authenticated SQLite-backed application.
+- **Verification result:** All 88 automated tests passed. Browser testing confirmed successful organizer registration, event creation, ticket tier creation and publishing. Attendee registration, event discovery, booking and mock payment were also completed successfully. Navigation and role-specific links were tested for logged-out visitors, attendees and organizers.

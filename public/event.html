@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -6,6 +6,7 @@
   <meta name="description" content="View event details and book tickets.">
   <title>Event Details | EventHub</title>
   <link rel="stylesheet" href="css/styles.css">
+  <script type="module" src="js/navigation.js"></script>
   <script type="module" src="js/pages/event.js"></script>
 </head>
 <body>
@@ -13,8 +14,11 @@
     <div class="container header-content">
       <a class="brand" href="index.html">EventHub</a>
       <nav aria-label="Main navigation">
-        <a href="index.html">Discover Events</a>
-      </nav>
+  <a href="index.html">Discover Events</a>
+  <a href="login.html">Log In</a>
+  <a href="tickets.html">My Tickets</a>
+  <a href="organizer.html">Organizer Dashboard</a>
+</nav>
     </div>
   </header>
 
@@ -73,15 +77,13 @@
 
     <section id="checkout-section" class="checkout-section" hidden>
       <h2>Checkout</h2>
-      <p>Your tickets are temporarily held while you complete payment.</p>
+      <p>Your booking has been created. Complete the mock payment below.</p>
 
       <div class="checkout-summary">
         <p><strong>Booking reference:</strong> <span id="booking-reference"></span></p>
         <p><strong>Ticket quantity:</strong> <span id="checkout-quantity"></span></p>
         <p><strong>Amount to pay:</strong> <span id="checkout-total"></span></p>
-        <p class="countdown-text">
-          Time remaining: <strong id="countdown">10:00</strong>
-        </p>
+
       </div>
 
       <form id="payment-form">

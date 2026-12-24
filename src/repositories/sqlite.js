@@ -1,9 +1,65 @@
-﻿
 export class SQLiteRepository {
   constructor(db) {
     this.db = db;
   }
 
+  // Create a registered user
+  async createUser(user) {
+    this.db.prepare(`
+      INSERT INTO users (
+        id,
+        email,
+        password_hash,
+        role
+      )
+      VALUES (?, ?, ?, ?)
+    `).run(
+      user.id,
+      user.email,
+      user.passwordHash,
+      user.role
+    );
+
+    return {
+      id: user.id,
+      email: user.email,
+      role: user.role,
+    };
+  }
+
+  // Find a registered user using their email address
+  async findUserByEmail(email) {
+    const row = this.db.prepare(`
+      SELECT
+        id,
+        email,
+        password_hash AS passwordHash,
+        role,
+        created_at AS createdAt
+      FROM users
+      WHERE email = ?
+    `).get(email);
+
+    return row ?? null;
+  }
+
+  // Find a user using their ID
+  async findUserById(userId) {
+    const row = this.db.prepare(`
+      SELECT
+        id,
+        email,
+        password_hash AS passwordHash,
+        role,
+        created_at AS createdAt
+      FROM users
+      WHERE id = ?
+    `).get(userId);
+
+    return row ?? null;
+  }
+
+  // Retain compatibility with existing event and booking services
   ensureUser(userId) {
     this.db.prepare(`
       INSERT INTO users (id)
@@ -240,5 +296,34 @@ export class SQLiteRepository {
     `).get(reference);
 
     return row ?? null;
+  }
+
+  // Retrieve only the bookings belonging to a particular user
+  async listBookingsForUser(userId) {
+    return this.db.prepare(`
+      SELECT
+        bookings.id,
+        bookings.reference,
+        bookings.user_id AS userId,
+        bookings.tier_id AS tierId,
+        bookings.quantity,
+        bookings.amount_cents AS amountCents,
+        bookings.status,
+        bookings.created_at AS createdAt,
+        bookings.payment_transaction_id AS paymentTransactionId,
+        ticket_tiers.name AS tierName,
+        events.id AS eventId,
+        events.title AS eventTitle,
+        events.city,
+        events.venue,
+        events.starts_at AS startsAt
+      FROM bookings
+      JOIN ticket_tiers
+        ON bookings.tier_id = ticket_tiers.id
+      JOIN events
+        ON ticket_tiers.event_id = events.id
+      WHERE bookings.user_id = ?
+      ORDER BY bookings.created_at DESC
+    `).all(userId);
   }
 }

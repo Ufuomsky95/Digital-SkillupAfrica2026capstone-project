@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Tickets | EventHub</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <script type="module" src="js/navigation.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-content">
+      <a class="brand" href="index.html">EventHub</a>
+      <nav aria-label="Main navigation">
+  <a href="index.html">Discover Events</a>
+  <a href="login.html">Log In</a>
+  <a href="tickets.html" aria-current="page">My Tickets</a>
+  <a href="organizer.html">Organizer Dashboard</a>
+</nav>
+    </div>
+  </header>
+
+  <main class="container dashboard-page">
+    <section class="dashboard-heading">
+      <p class="eyebrow">ATTENDEE ACCOUNT</p>
+      <h1>My Tickets</h1>
+      <p>View and manage your event bookings.</p>
+    </section>
+
+    <p id="tickets-message" class="error-message" role="alert" hidden></p>
+    <p id="tickets-loading">Loading your bookings...</p>
+
+    <section id="tickets-list" class="dashboard-grid" aria-live="polite"></section>
+
+    <section id="tickets-empty" class="empty-state" hidden>
+      <h2>No bookings yet</h2>
+      <p>You have not booked any events. Explore available events to get started.</p>
+      <a class="btn btn-primary" href="index.html">Explore Events</a>
+    </section>
+  </main>
+
+  <script type="module" src="js/pages/tickets.js"></script>
+</body>
+</html>
